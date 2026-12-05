@@ -2,7 +2,15 @@
   "item.maid_seeds.maid_seed": "女仆种子",
   "item.maid_seeds.free_photo": "女仆照片",
   "block.maid_seeds.maid_crop": "女仆作物",
-  "item.maid_seeds.maid_model_selector": "女仆种子模型选择器",
+
+  "config.maid_seeds.title": "女仆种子",
+  "config.maid_seeds.description": "女仆种子模组设置",
+  "config.maid_seeds.category.model_selector": "模型选择",
+  "config.maid_seeds.category.model_selector.desc": "选择女仆作物成熟后可以生成的模型",
+  "config.maid_seeds.option.model_selector": "女仆模型选择器",
+  "config.maid_seeds.option.model_selector.desc": "打开模型选择界面，点击模型进行多选；关闭界面后保存。",
+  "config.maid_seeds.option.model_selector.button": "打开",
+
   "gui.maid_seeds.model_selector.title": "女仆模型选择",
   "gui.maid_seeds.model_selector.count": "已选: %s 个",
   "gui.maid_seeds.model_selector.current": "当前: %s",

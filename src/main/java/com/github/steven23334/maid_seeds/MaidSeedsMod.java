@@ -1,9 +1,11 @@
 package com.github.steven23334.maid_seeds;
 
 import com.github.steven23334.maid_seeds.block.ModBlocks;
+import com.github.steven23334.maid_seeds.compat.MaidSeedsConfigBookProvider;
 import com.github.steven23334.maid_seeds.item.ModItems;
 import com.github.steven23334.maid_seeds.network.ModNetwork;
 import com.github.steven23334.steven_mod_api.ApiTabContributors;
+import com.github.steven23334.steven_mod_api.configbook.ConfigBookRegistry;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -22,10 +24,10 @@ public class MaidSeedsMod {
         // 手动把网络包注册到 mod event bus 上
         modEventBus.addListener(ModNetwork::register);
 
-        // 只把女仆种子 / 模型选择器贡献给 Steven's Mod API 标签页
-        ApiTabContributors.register(() -> List.of(
-                new ItemStack(ModItems.MAID_SEED.get()),
-                new ItemStack(ModItems.MAID_MODEL_SELECTOR.get())
-        ));
+        // 把女仆种子贡献给 Steven's Mod API 标签页
+        ApiTabContributors.register(() -> List.of(new ItemStack(ModItems.MAID_SEED.get())));
+
+        // 把模型选择器功能注册到 Steven 的配置书
+        ConfigBookRegistry.register(new MaidSeedsConfigBookProvider());
     }
 }

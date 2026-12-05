@@ -17,5 +17,10 @@ public final class ModNetwork {
                 SetMaidModelSelectionC2SPacket.STREAM_CODEC,
                 SetMaidModelSelectionC2SPacket::handle
         );
+        registrar.playToServer(
+                RequestMaidModelSelectorC2SPacket.TYPE,
+                RequestMaidModelSelectorC2SPacket.STREAM_CODEC,
+                RequestMaidModelSelectorC2SPacket::handle
+        );
     }
 }

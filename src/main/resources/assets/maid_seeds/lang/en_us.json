@@ -2,7 +2,15 @@
   "item.maid_seeds.maid_seed": "Maid Seed",
   "item.maid_seeds.free_photo": "Maid Photo",
   "block.maid_seeds.maid_crop": "Maid Crop",
-  "item.maid_seeds.maid_model_selector": "Maid Seed Model Selector",
+
+  "config.maid_seeds.title": "Maid Seeds",
+  "config.maid_seeds.description": "Maid Seeds mod settings",
+  "config.maid_seeds.category.model_selector": "Model Selection",
+  "config.maid_seeds.category.model_selector.desc": "Choose which models maid crops can grow into",
+  "config.maid_seeds.option.model_selector": "Maid Model Selector",
+  "config.maid_seeds.option.model_selector.desc": "Open the model selection screen; click models to toggle them. Changes are saved when the screen is closed.",
+  "config.maid_seeds.option.model_selector.button": "Open",
+
   "gui.maid_seeds.model_selector.title": "Maid Model Selection",
   "gui.maid_seeds.model_selector.count": "Selected: %s",
   "gui.maid_seeds.model_selector.current": "Current: %s",

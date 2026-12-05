@@ -7,9 +7,11 @@ import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
@@ -18,11 +20,14 @@ import java.util.Set;
 
 public final class MaidModelSelectorScreen extends MaidModelGui {
     private final Set<String> selectedModels = new LinkedHashSet<>();
+    @Nullable
+    private final Screen parent;
     private boolean dirty;
 
-    private MaidModelSelectorScreen(EntityMaid previewMaid, List<String> currentModels) {
+    private MaidModelSelectorScreen(EntityMaid previewMaid, List<String> currentModels, @Nullable Screen parent) {
         super(previewMaid);
         this.selectedModels.addAll(currentModels);
+        this.parent = parent;
         if (!this.selectedModels.isEmpty()) {
             previewMaid.setModelId(this.selectedModels.iterator().next());
         }
@@ -33,7 +38,8 @@ public final class MaidModelSelectorScreen extends MaidModelGui {
         if (mc.level == null) return;
         EntityMaid preview = EntityMaid.TYPE.create(mc.level);
         if (preview != null) {
-            mc.setScreen(new MaidModelSelectorScreen(preview, currentModels));
+            // 记住打开前的界面（通常是 Steven 的配置书），关闭后返回
+            mc.setScreen(new MaidModelSelectorScreen(preview, currentModels, mc.screen));
         }
     }
 
@@ -102,8 +108,18 @@ public final class MaidModelSelectorScreen extends MaidModelGui {
 
     @Override
     protected void onClickCloseButton() {
+        closeAndReturn();
+    }
+
+    @Override
+    public void onClose() {
+        closeAndReturn();
+    }
+
+    private void closeAndReturn() {
         saveIfDirty();
-        Minecraft.getInstance().setScreen(null);
+        // 重新打开配置书；没有父界面时直接回到游戏
+        Minecraft.getInstance().setScreen(parent);
     }
 
     @Override
